@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa da Cidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <input class="city" id="city" value="Minha Cidade" aria-label="Nome da cidade" maxlength="40">
+      <p class="sub">Controle do dinheiro que entra, do que sai e do lucro.</p>
+    </div>
+    <div class="tools">
+      <span class="status" id="status" aria-live="polite"></span>
+      <button class="btn" id="exportJson" title="Baixa um arquivo de backup">Salvar backup</button>
+      <button class="btn" id="importBtn">Abrir backup</button>
+      <button class="btn" id="exportCsv" title="Abre no Excel">Exportar CSV</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Resumo">
+    <div class="card profit" id="profitCard">
+      <p class="label">Lucro</p>
+      <p class="big" id="profit">R$ 0,00</p>
+      <p class="margin" id="margin"></p>
+      <div class="flow" id="flow" aria-hidden="true"><i style="width:0"></i></div>
+    </div>
+    <div class="card in-c"><p class="label">Entradas</p><p class="big m" id="tin">R$ 0,00</p></div>
+    <div class="card out-c"><p class="label">Saídas</p><p class="big m" id="tout">R$ 0,00</p></div>
+  </section>
+
+  <div class="grid">
+    <aside class="side">
+      <div class="card">
+        <h2 id="formTitle">Novo lançamento</h2>
+        <form id="form" autocomplete="off">
+          <div class="seg" role="radiogroup" aria-label="Tipo">
+            <label><input type="radio" name="type" value="Entrada" checked><span>Entrada</span></label>
+            <label><input type="radio" name="type" value="Saída"><span>Saída</span></label>
+          </div>
+          <div class="row2">
+            <label class="f"><span>Data</span><input type="date" id="date" required></label>
+            <label class="f"><span>Valor (R$)</span><input type="number" id="value" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required></label>
+          </div>
+          <label class="f"><span>Categoria</span><select id="cat"></select></label>
+          <label class="f"><span>Descrição</span><input type="text" id="desc" maxlength="80" placeholder="Ex.: Folha de pagamento"></label>
+          <div class="actions">
+            <button class="btn primary" type="submit" id="submitBtn">Adicionar</button>
+            <button class="btn" type="button" id="cancelEdit" hidden>Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Gastos por categoria</h2>
+        <div class="bars o" id="barsOut"></div>
+      </div>
+      <div class="card">
+        <h2>Receitas por categoria</h2>
+        <div class="bars i" id="barsIn"></div>
+      </div>
+    </aside>
+
+    <main class="card">
+      <h2>Lançamentos</h2>
+      <div class="filters">
+        <label class="f"><span>Mês</span><input type="month" id="fMonth"></label>
+        <label class="f"><span>Tipo</span>
+          <select id="fType"><option value="">Todos</option><option>Entrada</option><option>Saída</option></select>
+        </label>
+        <button class="btn" id="clearF" type="button">Limpar filtros</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th class="num">Valor</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <b>Nenhum lançamento ainda</b>
+        Preencha o formulário ao lado ou <button class="btn" id="demo" type="button">carregue um exemplo</button>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
